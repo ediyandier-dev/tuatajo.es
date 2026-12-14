@@ -10,6 +10,18 @@
      Como la web está en la raíz del dominio (tuatajo.es), aquí se usan rutas desde la raíz ("/…")
      y el CSS va incrustado. -->
 <script>document.documentElement.classList.add('js')</script>
+<script>
+/* Corrige direcciones mal escritas (tildes, mayúsculas, alias cortos) y lleva a la página buena */
+(function(){
+  var paginas = ['paginas-web-para-restaurantes'];
+  var alias = {'restaurantes':'paginas-web-para-restaurantes','restaurante':'paginas-web-para-restaurantes','bares':'paginas-web-para-restaurantes','web-restaurantes':'paginas-web-para-restaurantes'};
+  try {
+    var r = decodeURIComponent(location.pathname).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^\/+|\/+$/g,'').replace(/\s+/g,'-');
+    var dest = paginas.indexOf(r) >= 0 ? r : alias[r];
+    if (dest) location.replace('/' + dest + '/' + location.search + location.hash);
+  } catch (e) {}
+})();
+</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>/* ATAJO — estilos principales
    Móvil primero. Paleta y tipografías aprobadas en 05-diseno.md (13/12/2026).
@@ -449,6 +461,8 @@ body.menu-abierto{overflow:hidden}
 .pie__nicho{margin-top:.75rem}
 .tarjeta--destacada h3{color:var(--crema)}
 .tarjetas--4 .tarjeta--destacada{padding:24px}
+.oscuro a.btn--cta{color:var(--texto)}
+.oscuro .intro{color:#D4DCE4}
 </style>
 </head>
 <body>
