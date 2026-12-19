@@ -260,7 +260,7 @@ body.menu-abierto{overflow:hidden}
 
 /* ---------- Portfolio ---------- */
 .proyectos{display:grid;gap:20px;list-style:none}
-@media (min-width:760px){.proyectos{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:760px){.proyectos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .proyecto{background:var(--blanco);border:1px solid var(--arena);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column;transition:box-shadow .3s,transform .4s var(--ease);transform-style:preserve-3d;will-change:transform}
 .proyecto:hover{box-shadow:var(--sombra-h)}
 .proyecto__fig{position:relative;margin:0;aspect-ratio:16/10;background:var(--crema);overflow:hidden}
@@ -289,6 +289,92 @@ body.menu-abierto{overflow:hidden}
   .proyecto--destacado .proyecto__fig img{position:absolute;inset:0}
   .proyecto--destacado .proyecto__cuerpo{padding:36px;align-self:center}
 }
+/* Escuela de Música Roberto Carballo: web pública y vista ilustrativa de gestión. */
+.rc-escuela{min-width:0}
+.rc-escuela .rc-vistas{
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;margin:0;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:clamp(24px,3vw,44px) 4.8%;gap:clamp(20px,2.1vw,28px);
+  background:radial-gradient(ellipse at 32% 26%,#225074,transparent 71%),linear-gradient(145deg,#133554,#0e273d);
+  color:#fff;font:500 14px/1.4 var(--f-txt);
+}
+.rc-escuela .rc-vistas::before,.rc-escuela .rc-vistas::after{
+  content:"";position:absolute;z-index:-1;aspect-ratio:1;border:2px solid #ffc13c5e;
+  width:40%;border-radius:50%;right:-13%;top:-19%;pointer-events:none
+}
+.rc-escuela .rc-vistas::after{border-color:#71c5b851;top:auto;right:auto;left:-14%;bottom:-17%;width:32%}
+.rc-escuela .rc-rad{position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%);margin:0;padding:0}
+.rc-escuela .rc-selector{display:flex;max-width:100%;border-radius:100px;border:1px solid #ffffff47;background:#0c2338d9;padding:4px;gap:3px}
+.rc-escuela .rc-selector label{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+  padding:8px clamp(11px,1.3vw,20px);margin:0;border-radius:100px;cursor:pointer;
+  font:600 14px/1.25 var(--f-txt);color:white;text-align:center;transition:background .16s ease,color .16s ease;
+}
+.rc-escuela .rc-selector svg,.rc-escuela .rc-cerrar svg,.rc-escuela .rc-pie svg{width:17px;height:17px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.rc-escuela .rc-selector label:hover{background:#ffffff1a}
+.rc-escuela #rc-web:checked~.rc-selector label[for="rc-web"],
+.rc-escuela #rc-app:checked~.rc-selector label[for="rc-app"]{background:#fff;color:var(--azul)}
+.rc-escuela #rc-web:focus-visible~.rc-selector label[for="rc-web"],
+.rc-escuela #rc-app:focus-visible~.rc-selector label[for="rc-app"],
+.rc-escuela .rc-click:focus-visible,.rc-escuela .rc-cerrar:focus-visible{outline:3px solid #ffbd32;outline-offset:3px}
+.rc-escuela .rc-visual{display:block;width:100%;margin:0;min-width:0;position:relative}
+.rc-escuela .rc-visual--app,.rc-escuela #rc-app:checked~.rc-visual--web{display:none}
+.rc-escuela #rc-app:checked~.rc-visual--app{display:block}
+.rc-escuela .rc-click{
+  display:block;width:100%;margin:0;padding:0;border:0;text-decoration:none;background:none;cursor:pointer;
+  color:#e4f1fb;font:inherit;border-radius:10px;box-shadow:none;
+}
+.rc-escuela .rc-pantalla{
+  position:relative;display:block;width:89%;margin:auto;border-radius:13px 13px 1px 1px;
+  padding:1.9% 1.4% 1.45%;background:#10141a;border:1px solid #8796a2;
+  box-shadow:0 12px 26px #00152680;overflow:hidden;
+}
+.rc-escuela .rc-pantalla::before{
+  content:"";background:#454b52;border-radius:50%;position:absolute;
+  left:50%;width:4px;height:4px;top:1.6%;transform:translate(-50%,-50%)
+}
+.rc-escuela .rc-pantalla img{
+  display:block;position:static;max-width:100%;width:100%;height:auto;aspect-ratio:1348/936;
+  object-fit:contain;object-position:center;background:#f5f6f8;border-radius:2px;transform:none;
+}
+.rc-escuela .rc-base{
+  width:100%;display:block;position:relative;height:clamp(9px,1.2vw,15px);
+  background:linear-gradient(180deg,#f4f6fb 0%,#c9d1da 43%,#8d9aa6 70%,#55636e 100%);
+  border-radius:1px 1px 4% 4% / 2px 2px 100% 100%;box-shadow:0 9px 13px -3px #0008;
+}
+.rc-escuela .rc-base::before{
+  content:"";display:block;width:15%;height:39%;margin:auto;background:linear-gradient(90deg,#6f7b88,#c4cbd0 14%,#c4cbd0 86%,#6f7b88);
+  border-radius:0 0 7px 7px
+}
+.rc-escuela .rc-pie{display:flex;align-items:center;justify-content:center;gap:6px;min-height:22px;margin-top:20px;font-size:13px;letter-spacing:.01em;text-align:center}
+.rc-escuela .rc-click:hover .rc-pie{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.rc-escuela .rc-ampliada{
+  position:fixed;inset:0;width:min(94vw,1150px,132vh);max-height:92dvh;overflow:auto;
+  border:none;border-radius:14px;background:#fff;margin:auto;padding:0;color:var(--azul);box-shadow:0 24px 80px #01162777;
+}
+.rc-escuela .rc-ampliada{display:none}
+.rc-escuela .rc-ampliada:popover-open{display:block}
+.rc-escuela .rc-ampliada::backdrop{background:#081b30ce}
+.rc-escuela .rc-barra{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 8px 18px;font:600 15px/1.35 var(--f-txt)}
+.rc-escuela .rc-cerrar{display:inline-flex;align-items:center;justify-content:center;color:#fff;background:var(--pino);width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;flex:none}
+.rc-escuela .rc-zoom{overflow:auto}
+.rc-escuela .rc-zoom img{position:static;display:block;max-width:none;min-width:740px;width:100%;height:auto;transform:none}
+.rc-escuela .rc-nota{display:none;font:500 13px/1.5 var(--f-txt);padding:0 18px 10px}
+.rc-escuela .proyecto__cuerpo{min-width:0}
+.rc-escuela .proyecto__cuerpo h3{text-wrap:balance}
+@media (max-width:1099.98px){
+  .rc-escuela .rc-visual{max-width:660px}
+  .rc-escuela .rc-vistas{padding-block:26px;gap:20px}
+  .rc-escuela .rc-pie{margin-top:16px}
+}
+@media(max-width:800px){.rc-escuela .rc-nota{display:block}}
+@media(max-width:410px){
+  .rc-escuela .rc-selector label{font-size:13px;padding:8px 10px}
+  .rc-escuela .rc-pie{font-size:12px}
+  .rc-escuela .rc-selector svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){.rc-escuela .rc-selector label{transition:none}}
+
 .cierre-portfolio{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--azul);color:var(--crema);border-radius:var(--r-card);padding:28px;position:relative;overflow:hidden}
 .cierre-portfolio h3{color:var(--crema);margin:0;font-size:clamp(1.25rem,1.2vw + 1rem,1.75rem);flex:1 1 300px}
 .cierre-portfolio::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;border:3px solid rgba(255,176,32,.35)}
